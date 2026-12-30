@@ -386,12 +386,13 @@ h2{font-family:var(--head);font-size:clamp(30px,4vw,44px);line-height:1.06;lette
    status  : 'live' atau 'soon'
    img     : (opsional) foto sendiri, mis. 'assets/robox.jpg'. Jika file tidak ada, ilustrasi dipakai. */
 const APPS = [
-  { name:'RO Box Tracker', desc:'Direktori dan inventaris container waste RO Box.', cat:'Operasional', art:'box', status:'live', url:'https://pplispv.github.io/RO-Box/', img:'assets/robox.jpg' },
+  { name:'RO Box Tracker', desc:'Direktori dan inventaris container waste RO Box.', cat:'Operasional', art:'box', status:'live', url:'https://pplispv.github.io/robox/', img:'assets/robox.jpg' },
   { name:'Wastebin Tracker', desc:'Identifikasi bin dan pencatatan temuan di lapangan.', cat:'Operasional', art:'bin', status:'live', url:'https://pplispv.github.io/Wastebin/', img:'assets/wbt.jpg' },
   { name:'Fleet & Equipment Management', desc:'KM tracking, servis, laporan abnormal, dan monitoring dokumen armada.', cat:'Armada', art:'truck', status:'live', url:'https://pplispv.github.io/maintenance/', img:'assets/fleet.jpg' },
   { name:'Waste Monitoring', desc:'Overview, waste insight, dan cost analysis Manyar Smelter & Refinery.', cat:'Dashboard', art:'chart', status:'live', url:'https://pplispv.github.io/wastemonitoring/', img:'assets/dashboard.jpg' },
   { name:'Dashboard OneDrive', desc:'Dashboard yang disimpan di OneDrive, dibuka lewat link share.', cat:'Dashboard', art:'cloud', status:'soon', url:'', img:'assets/onedrive.jpg' },
-  { name:'Logbook B3', desc:'Pencatatan limbah B3 harian: masuk, simpan, dan keluar.', cat:'Kepatuhan', art:'book', status:'soon', url:'', img:'assets/logbook-b3.jpg' }
+  { name:'Logbook B3', desc:'Pencatatan limbah B3 harian: masuk, simpan, dan keluar.', cat:'Kepatuhan', art:'book', status:'live', url:'https://pplispv.github.io/logbook/', img:'assets/logbook-b3.jpg' },
+  { name:'Verifikasi Data Laporan Harian', desc:'Pengecekan dan verifikasi data laporan harian operasional.', cat:'Verifikasi', art:'verify', status:'live', url:'https://pplispv.github.io/logbook/', img:'assets/verifikasi.jpg' }
 ];
 
 const W='#fff', G='#a6d33a', F='#0a6b3c', L='#eaf5ee';
@@ -401,11 +402,12 @@ const ART = {
  truck:`<rect x="52" y="52" width="130" height="62" rx="4" fill="${L}"/><path d="M186 70h42l28 26v18h-70z" fill="${G}"/><rect x="198" y="76" width="26" height="16" fill="#032b1a" opacity=".55"/><circle cx="92" cy="118" r="14" fill="#032b1a"/><circle cx="92" cy="118" r="6" fill="${W}"/><circle cx="224" cy="118" r="14" fill="#032b1a"/><circle cx="224" cy="118" r="6" fill="${W}"/><path d="M66 70h100M66 84h100" stroke="#032b1a" stroke-opacity=".18" stroke-width="3"/>`,
  chart:`<rect x="60" y="82" width="28" height="36" fill="${L}"/><rect x="102" y="62" width="28" height="56" fill="#00873d"/><rect x="144" y="74" width="28" height="44" fill="${L}"/><rect x="186" y="44" width="28" height="74" fill="#00873d"/><rect x="228" y="56" width="28" height="62" fill="${L}"/><path d="M54 76L116 52l42 14 42-30 56 10" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
  cloud:`<path d="M96 112a26 26 0 010-52 38 38 0 0173-10 30 30 0 0129 62z" fill="${W}"/><path d="M160 98V70m-12 12l12-14 12 14" stroke="#00873d" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="84" width="46" height="30" rx="4" fill="${G}"/>`,
- book:`<path d="M70 44h80v74H70z" fill="${W}"/><path d="M150 44h80v74h-80z" fill="${L}"/><path d="M84 62h54M84 76h54M84 90h40M164 62h54M164 76h54M164 90h40" stroke="#032b1a" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/><rect x="248" y="64" width="36" height="54" rx="4" fill="${G}"/><path d="M248 80h36M248 100h36" stroke="#3d5a0a" stroke-width="3"/>`
+ book:`<path d="M70 44h80v74H70z" fill="${W}"/><path d="M150 44h80v74h-80z" fill="${L}"/><path d="M84 62h54M84 76h54M84 90h40M164 62h54M164 76h54M164 90h40" stroke="#032b1a" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/><rect x="248" y="64" width="36" height="54" rx="4" fill="${G}"/><path d="M248 80h36M248 100h36" stroke="#3d5a0a" stroke-width="3"/>`,
+ verify:`<rect x="104" y="36" width="112" height="84" rx="8" fill="${W}"/><rect x="138" y="30" width="44" height="14" rx="5" fill="${G}"/><path d="M120 64h80M120 80h56M120 96h44" stroke="#032b1a" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/><circle cx="214" cy="104" r="22" fill="${G}"/><path d="M204 104l7 7 12-14" stroke="#10240a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
 };
 /* dekor lingkungan: turbin angin dan pohon di latar belakang */
 const ECO = `<g opacity=".55"><path d="M26 112L27 52h2l1 60z" fill="#fff"/><g transform="translate(28 52)"><path id="b" d="M-1 0L0-26L1 0z" fill="#fff"/><use href="#b" transform="rotate(120)"/><use href="#b" transform="rotate(240)"/></g><circle cx="296" cy="100" r="11" fill="#7fd08f"/><rect x="294" y="108" width="4" height="12" fill="#23422f"/></g>`;
-const TONE = { Operasional:['#05452a','#13975b'], Armada:['#052e2f','#17847a'], Dashboard:['#082b1d','#2f8f50'], Kepatuhan:['#1e3a0b','#7db524'] };
+const TONE = { Operasional:['#05452a','#13975b'], Armada:['#052e2f','#17847a'], Dashboard:['#082b1d','#2f8f50'], Kepatuhan:['#1e3a0b','#7db524'], Verifikasi:['#0b2f2a','#1f8f7a'] };
 function banner(a,i){
   const [c1,c2] = TONE[a.cat] || TONE.Operasional;
   const img = a.img ? `<img src="${a.img}" alt="" loading="lazy" onerror="this.remove()">` : '';
